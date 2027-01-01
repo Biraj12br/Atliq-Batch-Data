@@ -1,0 +1,3 @@
+[submodule "dbt_gold_transformation"]
+	path = dbt_gold_transformation
+	url = https://github.com/Biraj12br/dbt_gold_transformation
