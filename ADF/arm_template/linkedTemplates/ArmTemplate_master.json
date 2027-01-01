@@ -1,0 +1,91 @@
+{
+    "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "factoryName": {
+            "type": "string",
+            "metadata": "Data Factory name",
+            "defaultValue": "atliq-data-factory"
+        },
+        "LS_AzureSqlDatabase1_password": {
+            "type": "secureString",
+            "metadata": "Secure string for 'password' of 'LS_AzureSqlDatabase1'"
+        },
+        "AzureDataLakeStorage1_accountKey": {
+            "type": "secureString",
+            "metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage1'"
+        },
+        "LS_AzureDatabricks1_accessToken": {
+            "type": "secureString",
+            "metadata": "Secure string for 'accessToken' of 'LS_AzureDatabricks1'"
+        },
+        "LS_AzureSqlDatabase1_properties_typeProperties_server": {
+            "type": "string",
+            "defaultValue": "atliq-sql.database.windows.net"
+        },
+        "LS_AzureSqlDatabase1_properties_typeProperties_database": {
+            "type": "string",
+            "defaultValue": "atliq_commerce"
+        },
+        "LS_AzureSqlDatabase1_properties_typeProperties_userName": {
+            "type": "string",
+            "defaultValue": "atliq_admin"
+        },
+        "AzureDataLakeStorage1_properties_typeProperties_url": {
+            "type": "string",
+            "defaultValue": "https://atliqadls.dfs.core.windows.net/"
+        },
+        "containerUri": {
+            "type": "string",
+            "metadata": "URI to storage account containing linked ARM templates"
+        },
+        "containerSasToken": {
+            "type": "string",
+            "metadata": "Sas token to storage account containing linked ARM templates"
+        }
+    },
+    "variables": {
+        "factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+    },
+    "resources": [
+        {
+            "name": "atliq-data-factory_ArmTemplate_0",
+            "type": "Microsoft.Resources/deployments",
+            "apiVersion": "2024-03-01",
+            "properties": {
+                "mode": "incremental",
+                "templateLink": {
+                    "uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+                    "contentVersion": "1.0.0.0"
+                },
+                "parameters": {
+                    "factoryName": {
+                        "value": "[parameters('factoryName')]"
+                    },
+                    "LS_AzureSqlDatabase1_password": {
+                        "value": "[parameters('LS_AzureSqlDatabase1_password')]"
+                    },
+                    "AzureDataLakeStorage1_accountKey": {
+                        "value": "[parameters('AzureDataLakeStorage1_accountKey')]"
+                    },
+                    "LS_AzureDatabricks1_accessToken": {
+                        "value": "[parameters('LS_AzureDatabricks1_accessToken')]"
+                    },
+                    "LS_AzureSqlDatabase1_properties_typeProperties_server": {
+                        "value": "[parameters('LS_AzureSqlDatabase1_properties_typeProperties_server')]"
+                    },
+                    "LS_AzureSqlDatabase1_properties_typeProperties_database": {
+                        "value": "[parameters('LS_AzureSqlDatabase1_properties_typeProperties_database')]"
+                    },
+                    "LS_AzureSqlDatabase1_properties_typeProperties_userName": {
+                        "value": "[parameters('LS_AzureSqlDatabase1_properties_typeProperties_userName')]"
+                    },
+                    "AzureDataLakeStorage1_properties_typeProperties_url": {
+                        "value": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]"
+                    }
+                }
+            },
+            "dependsOn": []
+        }
+    ]
+}
